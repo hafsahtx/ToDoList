@@ -10,7 +10,7 @@ function App() {
   const [task,setTask] = React.useState([]);
   const [showForm, setShowForm] = React.useState(false);
 
-
+  console.log("current state", task)
   function addTask(formData){ //add task to state
     const newTask = formData.get("task")
     setTask(prevTask => [...prevTask, {id: crypto.randomUUID(), text: newTask, completed:false}])
@@ -29,14 +29,24 @@ function App() {
     )
   }
 
+  function toggleTask(id){
+    setTask(prevTask=> prevTask.map(task=>{return id===task.id ? {...task, completed:!task.completed} : task}))
+  }
+
   function removeTask(id){
     setTask(prevTask => {return prevTask.filter(task => task.id !== id)})
   }
 
   function TaskList(props){
     const taskListElement = props.tasklist.map(element=>(
-      <div key={element.id} className="task-card">
-        <input type="checkbox"name={element.id} id={element.id}/>
+      <div key={element.id} className="task-card" >
+        <input 
+          type="checkbox"
+          name={element.id} 
+          id={element.id} 
+          value={element.text} 
+          onChange={()=>toggleTask(element.id)} 
+          checked = {element.completed}/>
         <label htmlFor={element.id}>{element.text}</label>
         <img src={trash} alt="delete icon" onClick={()=>removeTask(element.id)} />
       </div>
